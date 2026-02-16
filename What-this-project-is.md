@@ -30,36 +30,35 @@ Operational use (running the pipeline on real ED data in your own environment)
 
 This wiki focuses on helping sites reach baseline operational readiness. More advanced topics (e.g., full automation, downstream reporting products, and organizational response workflows) are (and will soon be) documented in later sections.
 
-Who this wiki is for
+**Who this wiki is for**
 
-This wiki is intended for people who are directly involved in implementing or operating TreeScan, including:
-
-Public health epidemiologists
-
-Informatics and data engineering staff
-
-IT staff supporting secure computing environments
-
-Program staff coordinating surveillance workflows
+This wiki is intended for people who are directly involved in implementing or operating TreeScan, such as Public Health Epidemiologists.
 
 You do not need to be a TreeScan developer or a statistical methods expert to use this wiki. The documentation focuses on practical implementation, common failure points, and real-world constraints.
 
-Pipeline overview
+**Pipeline overview**
 
-High-level workflow:
+At a high level, TreeScan sits at the end of a data pipeline that transforms messy, local ED data into a standardized format that a statistical surveillance method can operate on. The major steps are:
 
-Local ED systems (ESSENCE / EHR / data warehouse)
-→ Visit-level analytic dataset
-→ Count file (TreeScan input)
+1. Local ED data (what you already have)
+Health departments start with whatever ED data they can access (e.g., ESSENCE exports, EHR tables, or a data warehouse). This data is usually not in a form that TreeScan can use directly.
 
-Tree file (diagnosis hierarchy)
+2. Standardizing visits (making data analyzable)
+Local ED data must be transformed into a visit-level analytic dataset with a consistent structure (one row per visit, diagnosis codes in a standard format, dates, and basic visit/admission indicators). This step is where most site-specific data cleaning and restructuring happens.
 
-Parameter file (analysis configuration)
-→ TreeScan run
-→ Results + temporal graphs
-→ Interpretation and triage
+3. Converting visits into counts (what TreeScan actually reads)
+TreeScan does not read raw visit records. It reads counts of diagnoses by day. The visit-level data are therefore aggregated into a count file that tells TreeScan how many times each diagnosis occurred on each day. This step encodes key epidemiologic decisions (e.g., eligibility filters, incident definitions, deduplication rules).
 
-This wiki follows this pipeline step by step, including the points where real-world data access, data quality, and computing constraints commonly cause problems.
+4. Defining the diagnosis hierarchy (what “related diagnoses” means)
+TreeScan also needs a tree file that defines how diagnoses relate to one another (e.g., ICD-10 hierarchy and any supplemental groupings). This file determines how TreeScan searches across diagnosis groupings rather than just individual codes.
+
+5. Configuring the analysis (how TreeScan behaves)
+A parameter file defines how TreeScan scans across time and diagnoses (e.g., prospective vs retrospective, window sizes, conditioning choices, exclusions). This is where the statistical method is operationalized.
+
+6. Running TreeScan and reviewing outputs
+TreeScan combines the count file, tree file, and parameter file to produce results and temporal graphs. These outputs highlight statistically unusual patterns that require human review and interpretation.
+
+This wiki follows these steps in order and highlights the points where real-world constraints commonly arise (e.g., limited data access, missing identifiers, computing restrictions, or delayed data feeds).
 
 **How to use this wiki**
 
