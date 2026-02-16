@@ -31,7 +31,7 @@ These scripts form the core mechanical pipeline, but they are not the entire sys
 
 These upstream steps may be where site-to-site differences occur.
 
-What exists between the scripts (transformation layers)
+**What exists between the scripts (transformation layers):**
 
 Between raw ED data and TreeScan-ready inputs, several design choices are required in the pipeline:
 
