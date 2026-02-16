@@ -14,13 +14,13 @@ TreeScan is a statistical surveillance tool that scans across diagnosis hierarch
 
 In this documentation, “baseline operational readiness” means that a site can:
 
-Prepare TreeScan input files from its own ED data
+- Prepare TreeScan input files from its own ED data
 
-Run TreeScan in its own computing environment using standard settings
+- Run TreeScan in its own computing environment using standard settings
 
-Generate and view TreeScan outputs (results and temporal graphs)
+- Generate and view TreeScan outputs 
 
-Repeat this process reliably over time (even if some steps are still manual)
+- Repeat this process reliably over time 
 
 This distinguishes between:
 
@@ -28,7 +28,7 @@ Demo or example runs (e.g., running TreeScan on provided test data), and
 
 Operational use (running the pipeline on real ED data in your own environment)
 
-This wiki focuses on helping sites reach baseline operational readiness. More advanced topics (e.g., full automation, downstream reporting products, and organizational response workflows) are documented in later sections.
+This wiki focuses on helping sites reach baseline operational readiness. More advanced topics (e.g., full automation, downstream reporting products, and organizational response workflows) are (and will soon be) documented in later sections.
 
 Who this wiki is for
 
