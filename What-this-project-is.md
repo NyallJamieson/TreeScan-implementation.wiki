@@ -1,16 +1,16 @@
 Welcome to the TreeScan-implementation wiki!
 
-What this project is:
+**What this project is:**
 
 This project supports the practical implementation of TreeScan-based syndromic surveillance in public health settings. The goal is to move from a research example to a repeatable, operational workflow that health departments can use to detect unusual patterns in emergency department (ED) data in near–real time.
 
 This wiki documents the technical and operational steps needed to go from raw ED data to TreeScan results. It is designed to support implementation across sites with different data systems, access constraints, and computing environments.
 
-What TreeScan is (one-liner)
+**What TreeScan is:**
 
 TreeScan is a statistical surveillance tool that scans across diagnosis hierarchies and time to identify diagnosis clusters that are unusually elevated, without relying on predefined syndromes.
 
-What “baseline operational readiness” means
+**What baseline operational readiness means:**
 
 In this documentation, “baseline operational readiness” means that a site can:
 
