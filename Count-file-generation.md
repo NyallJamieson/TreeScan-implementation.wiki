@@ -39,50 +39,47 @@ Codes may include decimals (e.g., A41.9).
 Your tree file and count file must use the same formatting.
 
 Delimiters and field mapping:
-Your TreeScan parameter file defines:
 
-delimiter (tab/space/comma)
+The TreeScan parameter file defines:
 
-column order mapping (SourceFieldMap)
+- delimiter (tab/space/comma)
+
+- column order mapping (SourceFieldMap)
 
 Action item: Ensure the count file delimiter and column order match what the .prm file declares.
 
 Conceptual steps in count file creation
 
-Different sites may implement these steps differently, but conceptually the pipeline is:
+**Different sites may implement these steps differently, but conceptually the pipeline is:**
 
-Start from visit-level ED data
+1) Start from visit-level ED data
 One row per visit (or encounter), with:
 
-visit date
+- visit date
 
-diagnosis codes (multiple per visit)
+- diagnosis codes (multiple per visit)
 
-severity indicator (if available)
+- severity indicator
 
-person identifier (if available)
+- person identifier
 
-Normalize diagnosis codes
+2) Normalize diagnosis codes
 
-Split diagnosis code lists into individual codes
+3) Split diagnosis code lists into individual codes
 
-Remove blanks and non-ICD strings
+4) Remove blanks and non-ICD strings
 
-Standardize formatting (case, decimals, prefixes)
+5) Standardize formatting (case, decimals, prefixes)
 
-Apply eligibility filters
+6) Apply eligibility filters
 
-Remove diagnoses considered out of scope (project-defined)
+7) Remove diagnoses considered out of scope
 
-Common exclusions: seasonal respiratory codes, administrative Z-codes, etc.
+8) Map codes to the diagnosis hierarchy
 
-Goal: reduce predictable/noisy signals that are not useful for event detection
+9) Join diagnoses to your tree reference (often using a wide tree file or code dictionary)
 
-Map codes to the diagnosis hierarchy
-
-Join diagnoses to your tree reference (often using a wide tree file or code dictionary)
-
-Drop codes that do not map into the tree (unless you have an explicit policy to add them)
+10) Drop codes that do not map into the tree (unless you have an explicit policy to add them)
 
 Deduplicate / normalize within visit
 Common practices include:
@@ -106,9 +103,9 @@ Output one row per code-date pair
 
 Script assumptions (what must be true for the reference script to behave as intended)
 
-The reference R script assumes most or all of the following:
+****The reference R script assumes most or all of the following:****
 
-Data model assumptions:
+**Data model assumptions:**
 
 You can create a dataset where each record represents a person-day visit with associated diagnosis codes.
 
