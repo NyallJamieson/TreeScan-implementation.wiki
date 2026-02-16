@@ -61,34 +61,34 @@ Parameter file (analysis configuration)
 
 This wiki follows this pipeline step by step, including the points where real-world data access, data quality, and computing constraints commonly cause problems.
 
-How to use this wiki
+**How to use this wiki**
 
 You can read this wiki linearly or jump to the section that matches where you are stuck:
 
-If you are unsure how to extract or structure your ED data → Local Data Sources & Access
+- If you are unsure how to extract or structure your ED data → Local Data Sources & Access
 
-If you are building TreeScan input files → Visit-Level Analytic Dataset and Count File Generation
+- If you are building TreeScan input files → Visit-Level Analytic Dataset and Count File Generation
 
-If TreeScan won’t run in your environment → Running TreeScan
+- If TreeScan won’t run in your environment → Running TreeScan
 
-If you have results but are unsure how to interpret them → Outputs & Interpretation
+- If you have results but are unsure how to interpret them → Outputs & Interpretation
 
-If you want to assess your site’s readiness to use TreeScan operationally → Operational Readiness Checklist
+- If you want to assess your site’s readiness to use TreeScan operationally → Operational Readiness Checklist
 
 Each section includes common failure modes and practical troubleshooting guidance.
 
-Quick start
+**Quick start**
 
 If you are new to TreeScan implementation:
 
-Review the pipeline overview above to understand the overall workflow.
+- Review the pipeline overview above to understand the overall workflow.
 
-Run the provided example pipeline end-to-end to confirm TreeScan runs in your environment.
+- Run the provided example pipeline end-to-end to confirm TreeScan runs in your environment.
 
-Identify how ED data are accessed at your site (ESSENCE, data warehouse, etc.).
+- Identify how ED data are accessed at your site (ESSENCE, data warehouse, etc.).
 
-Map your local data to the standard visit-level analytic dataset schema.
+- Map your local data to the standard visit-level analytic dataset schema.
 
-Generate a count file from a small sample of real data.
+- Generate a count file from a small sample of real data.
 
-Use the Operational Readiness Checklist to identify remaining gaps.
+- Use the Operational Readiness Checklist to identify remaining gaps.
