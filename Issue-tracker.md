@@ -4,3 +4,5 @@ This page lists issues encountered while implementing the TreeScan approach. It 
 
 
 ****Resolved issues:****
+- Fixed R script to download NSSP data so that pulls all available data for jurisdiction
+- Fixed R script to download NSSP data so that correct field is being pulled to define admit vs visit
